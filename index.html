@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADIN Lens &amp; Optics Lab — light, lenses and mirrors in simple words</title>
+<meta name="description" content="Free offline optics lab: thin-lens and mirror image finder with ray diagrams, Snell's law and total internal reflection, lens power in diopters, magnifier/telescope/microscope magnification, camera f-numbers — every answer with worked steps in simple words.">
+<style>
+  :root{
+    --bg:#0b1220; --card:#131c30; --card2:#0f1729; --line:#26355a;
+    --ink:#e8eefb; --muted:#9db0d0; --green:#4cc38a; --amber:#f5b84c;
+    --pink:#f27ea9; --blue:#5aa9e6; --red:#ef6f6f; --violet:#b18cff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+  .wrap{max-width:1080px;margin:0 auto;padding:24px 16px 64px}
+  header{padding:28px 0 8px}
+  .brand{color:var(--blue);font-weight:700;letter-spacing:.14em;font-size:13px}
+  h1{font-size:clamp(28px,5vw,42px);margin:6px 0 8px;line-height:1.15}
+  .sub{color:var(--muted);max-width:760px;font-size:17px}
+  nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+  nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);
+    background:var(--card);padding:7px 13px;border-radius:999px;font-size:14px}
+  nav a:hover{border-color:var(--blue)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:22px;margin:22px 0}
+  h2{margin:0 0 6px;font-size:23px}
+  h3{margin:18px 0 6px;font-size:17px}
+  .plain{color:var(--muted);max-width:820px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+  input,select{width:100%;background:var(--card2);color:var(--ink);
+    border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px}
+  input:focus,select:focus{outline:2px solid var(--blue);outline-offset:1px}
+  .answer{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+  .big{font-size:clamp(20px,3.4vw,27px);font-weight:750;line-height:1.3}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13.5px;background:var(--card)}
+  .chip b{color:var(--blue)}
+  ol.steps{margin:10px 0 2px;padding-left:22px;color:var(--muted)}
+  ol.steps li{margin:4px 0}
+  ol.steps b{color:var(--ink)}
+  .warn{border-left:4px solid var(--amber);padding:8px 14px;background:rgba(245,184,76,.08);
+    border-radius:0 10px 10px 0;margin-top:12px;color:#f3d9a4}
+  .good{border-left-color:var(--green);background:rgba(76,195,138,.08);color:#bfe9d2}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .diagram{width:100%;height:auto;background:var(--card2);border:1px solid var(--line);
+    border-radius:14px;margin-top:14px}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+  button{background:var(--card2);color:var(--ink);border:1px solid var(--line);
+    border-radius:999px;padding:8px 15px;font-size:14px;cursor:pointer}
+  button:hover{border-color:var(--blue)}
+  button.primary{background:var(--blue);border-color:var(--blue);color:#081527;font-weight:700}
+  .learn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+  .learn-card{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .learn-card h3{margin:0 0 6px;font-size:16px;color:var(--blue)}
+  .learn-card p{margin:0;color:var(--muted);font-size:15px}
+  .quiz-q{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+  .quiz-q p{margin:0 0 10px;font-weight:650}
+  .quiz-opts{display:flex;flex-wrap:wrap;gap:8px}
+  .quiz-opts button.right{background:var(--green);border-color:var(--green);color:#06251a;font-weight:700}
+  .quiz-opts button.wrong{background:var(--red);border-color:var(--red);color:#2b0a0a;font-weight:700}
+  .why{color:var(--muted);margin-top:10px;font-size:15px}
+  footer{color:var(--muted);text-align:center;padding:26px 0 6px;font-size:14px}
+  footer a{color:var(--blue)}
+  code{background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:14px}
+  .formula{font-size:18px;font-weight:700;color:var(--amber)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">ADIN · PHYSICS IN SIMPLE WORDS</div>
+  <h1>Lens &amp; Optics Lab</h1>
+  <p class="sub">Glasses, cameras, telescopes and phone screens all bend light the same
+  few ways. This lab shows you exactly where a lens or mirror puts the picture, how big
+  it is, and why — with a ray drawing and every step of the maths in simple words.
+  Works offline, one file, nothing you type leaves your device.</p>
+  <nav>
+    <a href="#lens">Lens picture finder</a>
+    <a href="#mirror">Mirrors</a>
+    <a href="#snell">Bending light (Snell)</a>
+    <a href="#power">Lens power &amp; glasses</a>
+    <a href="#zoom">Magnifier · telescope · microscope</a>
+    <a href="#camera">Camera f-number</a>
+    <a href="#learn">Learn</a>
+    <a href="#quiz">Quiz</a>
+  </nav>
+</header>
+
+<section id="lens">
+  <h2>1 · Where does the lens put the picture?</h2>
+  <p class="plain">A lens has one magic number: its <b>focal length</b> — how strongly it bends
+  light. Put an object in front of it and the picture always lands where one short rule says:
+  <span class="formula">1/f = 1/object + 1/picture</span>. A <b>converging</b> lens (fat in the
+  middle, like a magnifying glass) has a positive f. A <b>diverging</b> lens (thin in the middle)
+  has a negative f. Try the presets — a camera, a projector and a magnifying glass are the
+  same lens at three distances.</p>
+  <div class="presets" id="lens-presets"></div>
+  <div class="grid">
+    <div><label for="lens-kind">Lens kind</label>
+      <select id="lens-kind">
+        <option value="converging" selected>Converging (fat middle, f +)</option>
+        <option value="diverging">Diverging (thin middle, f −)</option>
+      </select></div>
+    <div><label for="lens-f">Focal length |f| (cm)</label>
+      <input id="lens-f" type="number" step="any" min="0.1" value="10"></div>
+    <div><label for="lens-do">Object distance (cm)</label>
+      <input id="lens-do" type="number" step="any" min="0.1" value="30"></div>
+    <div><label for="lens-ho">Object height (cm)</label>
+      <input id="lens-ho" type="number" step="any" min="0.1" value="4"></div>
+  </div>
+  <svg class="diagram" id="lens-svg" viewBox="0 0 960 360" role="img"
+       aria-label="Ray diagram showing object, lens and image"></svg>
+  <div class="answer" id="lens-answer"></div>
+</section>
+
+<section id="mirror">
+  <h2>2 · Mirrors use the same rule</h2>
+  <p class="plain">A curved mirror is a lens that folds back on itself — the same
+  <span class="formula">1/f = 1/object + 1/picture</span> works, with f = half the mirror's
+  curve radius. A <b>concave</b> mirror (caves in, like a make-up mirror or a satellite dish)
+  has positive f. A <b>convex</b> mirror (bulges out, like a car side mirror) has negative f —
+  which is why it always shows a small, upright, wide view, and why the warning
+  “objects are closer than they appear” is printed on it.</p>
+  <div class="presets" id="mirror-presets"></div>
+  <div class="grid">
+    <div><label for="mirror-kind">Mirror kind</label>
+      <select id="mirror-kind">
+        <option value="concave" selected>Concave (caves in, f +)</option>
+        <option value="convex">Convex (bulges out, f −)</option>
+      </select></div>
+    <div><label for="mirror-f">Focal length |f| (cm)</label>
+      <input id="mirror-f" type="number" step="any" min="0.1" value="20"></div>
+    <div><label for="mirror-do">Object distance (cm)</label>
+      <input id="mirror-do" type="number" step="any" min="0.1" value="60"></div>
+    <div><label for="mirror-ho">Object height (cm)</label>
+      <input id="mirror-ho" type="number" step="any" min="0.1" value="10"></div>
+  </div>
+  <div class="answer" id="mirror-answer"></div>
+</section>
+
+<section id="snell">
+  <h2>3 · Light bends when it changes material (Snell's law)</h2>
+  <p class="plain">Light slows down inside glass or water, and when it enters at an angle it
+  bends — that is why a straw looks broken in a glass. Each material has a
+  <b>refractive index n</b>: light inside travels at c ÷ n. The bending rule is
+  <span class="formula">n₁·sin θ₁ = n₂·sin θ₂</span> (angles measured from the straight-on
+  line, the “normal”). Going from a slow material to a fast one at too steep an angle, the
+  light cannot get out at all and reflects inside — <b>total internal reflection</b>, the trick
+  that keeps light inside fibre-optic cables and makes diamonds sparkle.</p>
+  <div class="grid">
+    <div><label for="snell-from">Light starts in</label><select id="snell-from"></select></div>
+    <div><label for="snell-to">Light goes into</label><select id="snell-to"></select></div>
+    <div><label for="snell-angle">Angle from the normal (°)</label>
+      <input id="snell-angle" type="number" step="any" min="0" max="90" value="45"></div>
+  </div>
+  <div class="answer" id="snell-answer"></div>
+  <h3>Materials and how much they slow light</h3>
+  <div id="materials-table"></div>
+</section>
+
+<section id="power">
+  <h2>4 · Lens power in diopters — the number on glasses</h2>
+  <p class="plain">Opticians measure a lens by its <b>power</b>: <span class="formula">P = 1 ÷ f</span>
+  with f in metres, counted in <b>diopters (D)</b>. A +2.00 D reading lens focuses at half a
+  metre; a −3.00 D lens for short sight spreads light as if from a third of a metre.
+  Powers simply add when lenses sit together. The glasses examples below show the schoolbook
+  maths only — <b>this is education, not medical advice</b>; real prescriptions come from an
+  eye test.</p>
+  <div class="grid">
+    <div><label for="power-f">Focal length f (cm, sign matters)</label>
+      <input id="power-f" type="number" step="any" value="50"></div>
+    <div><label for="power-p">…or power P (diopters)</label>
+      <input id="power-p" type="number" step="any" value="2"></div>
+    <div><label for="power-add">Add a second lens (diopters)</label>
+      <input id="power-add" type="number" step="any" value="0"></div>
+  </div>
+  <div class="answer" id="power-answer"></div>
+  <h3>Why glasses work (schoolbook examples)</h3>
+  <div class="grid">
+    <div><label for="eye-far">Short sight: farthest clear point (m)</label>
+      <input id="eye-far" type="number" step="any" min="0.05" value="0.5"></div>
+    <div><label for="eye-near">Long sight: nearest clear point (cm)</label>
+      <input id="eye-near" type="number" step="any" min="26" value="100"></div>
+  </div>
+  <div class="answer" id="eye-answer"></div>
+  <h3>Make a lens: the lensmaker's rule</h3>
+  <p class="plain">A lens is two curved glass surfaces. With glass index n and surface radii
+  R₁ and R₂ (metres; a radius is positive when the centre of the curve is on the side the
+  light is going to): <span class="formula">1/f = (n − 1)·(1/R₁ − 1/R₂)</span>.
+  A biconvex lens with both radii 10 cm in n = 1.5 glass gives f = 10 cm.</p>
+  <div class="grid">
+    <div><label for="maker-n">Glass index n</label>
+      <input id="maker-n" type="number" step="any" min="1.01" value="1.5"></div>
+    <div><label for="maker-r1">R₁ (cm)</label>
+      <input id="maker-r1" type="number" step="any" value="10"></div>
+    <div><label for="maker-r2">R₂ (cm)</label>
+      <input id="maker-r2" type="number" step="any" value="-10"></div>
+  </div>
+  <div class="answer" id="maker-answer"></div>
+</section>
+
+<section id="zoom">
+  <h2>5 · Magnifying glass, telescope, microscope</h2>
+  <p class="plain">“×10” means the thing looks ten times bigger <i>to your eye</i> than holding
+  it at the normal reading distance of 25 cm. A magnifying glass of focal length f gives about
+  <span class="formula">25 ÷ f</span> (f in cm) with a relaxed eye. A telescope divides its two
+  focal lengths: <span class="formula">M = f<sub>objective</sub> ÷ f<sub>eyepiece</sub></span>.
+  A microscope multiplies two magnifications together, which is how it reaches ×400 and beyond.</p>
+  <div class="grid">
+    <div><label for="zoom-mag-f">Magnifying glass f (cm)</label>
+      <input id="zoom-mag-f" type="number" step="any" min="0.5" value="5"></div>
+    <div><label for="zoom-tel-obj">Telescope objective f (mm)</label>
+      <input id="zoom-tel-obj" type="number" step="any" min="1" value="1000"></div>
+    <div><label for="zoom-tel-eye">Telescope eyepiece f (mm)</label>
+      <input id="zoom-tel-eye" type="number" step="any" min="1" value="25"></div>
+    <div><label for="zoom-mic-obj">Microscope objective f (mm)</label>
+      <input id="zoom-mic-obj" type="number" step="any" min="0.5" value="4"></div>
+    <div><label for="zoom-mic-eye">Microscope eyepiece f (mm)</label>
+      <input id="zoom-mic-eye" type="number" step="any" min="1" value="25"></div>
+  </div>
+  <div class="answer" id="zoom-answer"></div>
+</section>
+
+<section id="camera">
+  <h2>6 · Camera f-number: how wide the eye opens</h2>
+  <p class="plain">A camera lens marked <b>f/2</b> has an opening (aperture) whose diameter is
+  the focal length divided by 2. Smaller f-number = wider opening = more light and a blurrier
+  background. Each “stop” (f/2 → f/2.8 → f/4 …) halves the light, because the <i>area</i> of the
+  hole halves. The standard numbers multiply by √2 each time — that is where 2.8, 5.6 and 11
+  come from.</p>
+  <div class="grid">
+    <div><label for="cam-focal">Lens focal length (mm)</label>
+      <input id="cam-focal" type="number" step="any" min="1" value="50"></div>
+    <div><label for="cam-fnum">f-number</label>
+      <input id="cam-fnum" type="number" step="any" min="0.5" value="2"></div>
+    <div><label for="cam-fnum2">Compare with f-number</label>
+      <input id="cam-fnum2" type="number" step="any" min="0.5" value="8"></div>
+  </div>
+  <div class="answer" id="camera-answer"></div>
+  <div id="stops-table"></div>
+</section>
+
+<section id="learn">
+  <h2>Learn it in simple words</h2>
+  <div class="learn-grid" id="learn-grid"></div>
+</section>
+
+<section id="quiz">
+  <h2>Quiz — check yourself</h2>
+  <p class="plain">Every answer is worked out by the same maths as the labs above.</p>
+  <div id="quiz-box"></div>
+  <p class="big" id="quiz-score"></p>
+</section>
+
+<footer>
+  Built by ADIN — <a href="https://adin-company.netlify.app">adin-company.netlify.app</a><br>
+  Educational tool. Thin-lens and paraxial (small-angle) maths; real lenses have aberrations
+  this lab does not model. Glasses examples are schoolbook maths, not medical advice.
+</footer>
+</div>
+<script>
+// CORE-START
+"use strict";
+/* ADIN Lens & Optics Lab — pure logic core.
+   Sign convention (real-is-positive, schoolbook):
+   - object distance do > 0 (object in front of lens/mirror)
+   - focal length f > 0 converging lens / concave mirror; f < 0 diverging / convex
+   - image distance di > 0 real image (opposite side of lens, in front of mirror)
+   - magnification m = -di/do; m < 0 inverted, m > 0 upright
+   Thin-lens / paraxial maths throughout. */
+const C_LIGHT = 299792458;            // speed of light in vacuum, m/s (exact, SI)
+const NEAR_POINT_CM = 25;             // standard reading distance
+
+function fmt(x, digits) {
+  if (!isFinite(x)) return "∞";
+  const d = digits === undefined ? 2 : digits;
+  let s = Number(x).toFixed(d);
+  if (s.indexOf(".") >= 0) s = s.replace(/0+$/, "").replace(/\.$/, "");
+  if (s === "-0") s = "0";
+  return s;
+}
+function fmtSigned(x, digits) {
+  const s = fmt(Math.abs(x), digits);
+  return (x < 0 ? "−" : "+") + s;
+}
+
+/* ---- thin lens / curved mirror: one rule for both ---- */
+function imageFor(f, doDist, ho) {
+  if (!(doDist > 0)) return { error: "Object distance must be more than zero." };
+  if (f === 0 || !isFinite(f)) return { error: "Focal length cannot be zero." };
+  const inv = 1 / f - 1 / doDist;             // 1/di
+  if (Math.abs(inv) < 1e-12) {
+    return { atInfinity: true, f: f, doDist: doDist,
+      verdict: "The object sits exactly at the focal point, so the rays leave " +
+        "parallel and the picture forms at infinity — no picture lands on a screen. " +
+        "This is how a torch or car headlamp makes a straight beam." };
+  }
+  const di = 1 / inv;
+  const m = -di / doDist;
+  const real = di > 0, upright = m > 0;
+  const sizeWord = Math.abs(Math.abs(m) - 1) < 1e-9 ? "same size"
+    : Math.abs(m) > 1 ? "bigger" : "smaller";
+  return {
+    atInfinity: false, f: f, doDist: doDist, di: di, m: m,
+    real: real, upright: upright, sizeWord: sizeWord,
+    hi: ho === undefined ? undefined : m * ho,
+    steps: [
+      "1/picture = 1/f − 1/object = 1/" + fmt(f) + " − 1/" + fmt(doDist) +
+        " = " + fmt(1 / f, 4) + " − " + fmt(1 / doDist, 4) + " = " + fmt(inv, 4) + " per cm",
+      "picture distance = 1 ÷ " + fmt(inv, 4) + " = <b>" + fmt(di) + " cm</b>" +
+        (real ? " (positive: real picture, light really meets there)"
+              : " (negative: virtual picture, light only seems to come from there)"),
+      "magnification m = −picture ÷ object = −" + fmt(di) + " ÷ " + fmt(doDist) +
+        " = <b>" + fmt(m) + "×</b> (" + (upright ? "upright" : "upside down") +
+        ", " + sizeWord + ")"
+    ]
+  };
+}
+
+function lensCaseName(f, doDist) {
+  if (f < 0) return { name: "Diverging lens — always small and upright",
+    use: "This is the lens in short-sight glasses and in a door peephole: " +
+      "whatever you do, the picture is virtual, upright and smaller, squeezed " +
+      "between the lens and its focal point." };
+  if (Math.abs(doDist - f) < 1e-9) return { name: "Object at the focal point",
+    use: "Rays leave parallel — a torch, headlamp or lighthouse beam. Move the " +
+      "object a little either way and a picture appears." };
+  if (doDist > 2 * f) return { name: "Far object — small real picture (camera)",
+    use: "The picture lands between f and 2f, upside down and smaller. Every " +
+      "camera and your eye work in this zone." };
+  if (Math.abs(doDist - 2 * f) < 1e-9) return { name: "Object at 2f — life-size picture",
+    use: "Picture at 2f on the other side, upside down, exactly the same size. " +
+      "A photocopier at 100% lives here." };
+  if (doDist > f) return { name: "Close object — big real picture (projector)",
+    use: "The picture lands beyond 2f, upside down and bigger. Projectors and " +
+      "microscope objectives work in this zone." };
+  return { name: "Inside the focal point — magnifying glass",
+    use: "No real picture: the lens makes a virtual, upright, bigger picture on " +
+      "the same side as the object. That is the magnifying glass — and the " +
+      "eyepiece of every telescope and microscope." };
+}
+
+function mirrorCaseName(f, doDist) {
+  if (f < 0) return { name: "Convex mirror — always small, upright, wide view",
+    use: "The picture is virtual, upright and smaller, behind the mirror. You " +
+      "see a wide area squeezed small — car side mirrors and shop security " +
+      "mirrors. Objects really are closer than they appear." };
+  if (Math.abs(doDist - f) < 1e-9) return { name: "Object at the focal point",
+    use: "Reflected rays leave parallel — this is how a torch reflector and a " +
+      "satellite dish (in reverse) work." };
+  if (doDist < f) return { name: "Inside the focal point — make-up mirror",
+    use: "Virtual, upright, bigger picture behind the mirror. Shaving and " +
+      "make-up mirrors are concave for exactly this." };
+  if (Math.abs(doDist - 2 * f) < 1e-9) return { name: "Object at the centre of curve (2f)",
+    use: "Picture at the same place, upside down, same size." };
+  if (doDist > 2 * f) return { name: "Far object — small real picture in front",
+    use: "A real, upside-down, smaller picture floats in front of the mirror. " +
+      "Telescope primary mirrors collect starlight this way." };
+  return { name: "Between f and 2f — big real picture in front",
+    use: "Real, upside-down, bigger picture beyond 2f in front of the mirror." };
+}
+
+/* ---- refraction: Snell's law ---- */
+const MATERIALS = [
+  { name: "Vacuum",        n: 1.000,  note: "empty space — the fastest light can go" },
+  { name: "Air",           n: 1.0003, note: "almost vacuum; the tiny difference makes mirages" },
+  { name: "Ice",           n: 1.31,   note: "frozen water bends light a little less than liquid" },
+  { name: "Water",         n: 1.333,  note: "the broken-straw effect; pools look shallower" },
+  { name: "Ethanol",       n: 1.361,  note: "pure alcohol bends light more than water" },
+  { name: "Crown glass",   n: 1.52,   note: "ordinary window and lens glass" },
+  { name: "Flint glass",   n: 1.62,   note: "heavier glass, bends and spreads colours more" },
+  { name: "Sapphire",      n: 1.77,   note: "watch faces and phone camera covers" },
+  { name: "Cubic zirconia",n: 2.15,   note: "the diamond look-alike" },
+  { name: "Diamond",       n: 2.417,  note: "bends light so hard it traps it — the sparkle" }
+];
+function materialByName(name) {
+  for (const m of MATERIALS) if (m.name === name) return m;
+  return null;
+}
+function speedInMedium(n) { return C_LIGHT / n; }
+function criticalAngleDeg(n1, n2) {
+  if (!(n1 > n2)) return null;                 // only slow -> fast can trap light
+  return Math.asin(n2 / n1) * 180 / Math.PI;
+}
+function snell(n1, theta1Deg, n2) {
+  if (!(theta1Deg >= 0 && theta1Deg <= 90))
+    return { error: "Angle must be between 0° and 90° from the normal." };
+  const sin2 = n1 * Math.sin(theta1Deg * Math.PI / 180) / n2;
+  const crit = criticalAngleDeg(n1, n2);
+  if (sin2 > 1) {
+    return { tir: true, criticalDeg: crit,
+      verdict: "Total internal reflection: at " + fmt(theta1Deg, 1) + "° the light " +
+        "cannot escape into the faster material (the limit, the critical angle, is " +
+        fmt(crit, 1) + "°), so it reflects inside like off a perfect mirror. " +
+        "Fibre-optic cables and diamond sparkle live on this." };
+  }
+  const theta2 = Math.asin(sin2) * 180 / Math.PI;
+  const bend = theta2 < theta1Deg - 1e-9 ? "toward the normal (slower material)"
+    : theta2 > theta1Deg + 1e-9 ? "away from the normal (faster material)"
+    : "not at all (same speed both sides)";
+  return { tir: false, theta2Deg: theta2, criticalDeg: crit, bend: bend,
+    steps: [
+      "sin θ₂ = n₁·sin θ₁ ÷ n₂ = " + fmt(n1, 4) + " × sin " + fmt(theta1Deg, 1) +
+        "° ÷ " + fmt(n2, 4) + " = " + fmt(sin2, 4),
+      "θ₂ = <b>" + fmt(theta2, 1) + "°</b> from the normal — the ray bends " + bend + "."
+    ] };
+}
+
+/* ---- lens power, glasses, lensmaker ---- */
+function powerFromFocalCm(fCm) { return 100 / fCm; }        // diopters
+function focalCmFromPower(p) { return 100 / p; }
+function combinePowers(p1, p2) { return p1 + p2; }
+function myopiaPower(farPointM) { return -1 / farPointM; }  // diverging lens
+function hyperopiaPower(nearPointCm) {                      // converging lens
+  return 100 / NEAR_POINT_CM - 100 / nearPointCm;
+}
+function lensmaker(n, r1Cm, r2Cm) {
+  if (r1Cm === 0 || r2Cm === 0) return { error: "A radius of zero is not a surface." };
+  const invF = (n - 1) * (100 / r1Cm - 100 / r2Cm);         // per metre
+  if (Math.abs(invF) < 1e-12)
+    return { error: "Those two surfaces cancel out — a flat plate, no focusing." };
+  return { power: invF, fCm: 100 / invF,
+    steps: [
+      "1/f = (n − 1)·(1/R₁ − 1/R₂) = " + fmt(n - 1) + " × (1/" + fmt(r1Cm / 100) +
+        " − 1/" + fmt(r2Cm / 100) + ") per metre",
+      "power = <b>" + fmtSigned(invF) + " D</b>, so f = <b>" + fmt(100 / invF) + " cm</b>"
+    ] };
+}
+
+/* ---- magnification of instruments ---- */
+function magnifierM(fCm) {
+  return { relaxed: NEAR_POINT_CM / fCm, max: NEAR_POINT_CM / fCm + 1 };
+}
+function telescopeM(fObjMm, fEyeMm) { return fObjMm / fEyeMm; }
+function microscopeM(fObjMm, fEyeMm, tubeMm) {
+  const tube = tubeMm === undefined ? 160 : tubeMm;         // standard tube length
+  const obj = -tube / fObjMm, eye = 250 / fEyeMm;
+  return { objective: obj, eyepiece: eye, total: obj * eye, tubeMm: tube };
+}
+
+/* ---- camera f-number ---- */
+function apertureMm(focalMm, fNum) { return focalMm / fNum; }
+function fNumber(focalMm, aperture) { return focalMm / aperture; }
+function lightRatio(nFrom, nTo) { return (nFrom / nTo) * (nFrom / nTo); }
+function stopsBetween(nFrom, nTo) { return 2 * Math.log2(nTo / nFrom); }
+const STANDARD_STOPS = [1, 1.4, 2, 2.8, 4, 5.6, 8, 11, 16, 22];
+
+/* ---- learn cards ---- */
+const LEARN = [
+  { title: "One rule runs everything",
+    body: "1/f = 1/object + 1/picture. Cameras, eyes, projectors, magnifying " +
+      "glasses and curved mirrors all obey it. Learn the signs — real picture " +
+      "positive, virtual negative — and you can predict any of them." },
+  { title: "Why the picture is upside down",
+    body: "The ray through the centre of the lens goes straight, so the top of " +
+      "the object lands at the bottom of the picture. Your eye's lens does this " +
+      "too — your brain flips the result back without telling you." },
+  { title: "Real vs virtual pictures",
+    body: "A real picture is where light truly meets: you can catch it on paper. " +
+      "A virtual picture is where light only seems to come from: you can see it " +
+      "looking through the lens, but no screen can catch it." },
+  { title: "Diopters: strength, not length",
+    body: "Opticians add strengths, not focal lengths, so they use power " +
+      "P = 1/f in metres. +2 D and +3 D stacked make +5 D. Focal lengths " +
+      "(50 cm and 33 cm) would never add so cleanly." },
+  { title: "Why pools look shallow",
+    body: "Light from the pool floor bends away from the normal leaving water, " +
+      "so your eye traces it back to a shallower place. The same bending, " +
+      "pushed past the critical angle, traps light in fibre cables." },
+  { title: "Why diamonds sparkle",
+    body: "Diamond's index 2.417 makes its critical angle only about 24°, so " +
+      "most light entering a cut diamond bounces inside several times and " +
+      "bursts out of the top instead of leaking through the bottom." },
+  { title: "f-numbers and √2",
+    body: "Light through a hole grows with its area, so halving the light means " +
+      "shrinking the diameter by √2 ≈ 1.414. That is the whole secret of " +
+      "f/1.4, f/2, f/2.8, f/4, f/5.6, f/8, f/11, f/16." },
+  { title: "Honest limits of this lab",
+    body: "These are thin-lens, small-angle (paraxial) rules. Real lenses bend " +
+      "edge rays slightly wrong (aberrations) and spread colours (dispersion), " +
+      "so engineers stack several glass elements to cancel the errors." }
+];
+
+/* ---- quiz: answers computed by the same core, checked by tests ---- */
+function buildQuiz() {
+  const q1 = imageFor(10, 30);                    // di = 15
+  const q2 = imageFor(-10, 30);                   // di = -7.5, m = +0.25
+  const q3 = snell(1.0003, 45, 1.333);            // ~32.1 deg
+  const q4 = criticalAngleDeg(1.333, 1.0003);     // ~48.6 deg
+  const q5 = powerFromFocalCm(25);                // +4 D
+  const q6 = telescopeM(1000, 25);                // 40x
+  const q7 = apertureMm(50, 2);                   // 25 mm
+  const q8 = imageFor(10, 5);                     // virtual, m = +2
+  return [
+    { q: "A converging lens has f = 10 cm. An object stands 30 cm away. Where is the picture?",
+      options: [fmt(q1.di) + " cm, real", "30 cm, real", "7.5 cm, virtual", "At infinity"],
+      answer: 0,
+      why: "1/picture = 1/10 − 1/30 = 2/30, so picture = 15 cm, real and upside down, half size." },
+    { q: "A diverging lens has f = −10 cm, object 30 cm away. The picture is…",
+      options: ["15 cm, real, upside down",
+                fmt(Math.abs(q2.di)) + " cm on the object side, virtual, upright, " + fmt(q2.m) + "×",
+                "At the focal point, same size", "30 cm behind the lens, real"],
+      answer: 1,
+      why: "A diverging lens always makes a virtual, upright, smaller picture between the lens and its focal point." },
+    { q: "Light goes from air into water at 45° from the normal. The angle in the water is about…",
+      options: ["45° — no bending", fmt(q3.theta2Deg, 0) + "° — bent toward the normal",
+                "60° — bent away from the normal", "0° — straight down"],
+      answer: 1,
+      why: "sin θ₂ = 1.0003 × sin 45° ÷ 1.333 ≈ 0.531, so θ₂ ≈ 32°. Slower material, bend toward the normal." },
+    { q: "Under water looking up, past what angle does the surface become a perfect mirror?",
+      options: ["About 24°", "About " + fmt(q4, 0) + "° (the critical angle)",
+                "Only at exactly 90°", "Never — light always escapes"],
+      answer: 1,
+      why: "Critical angle = asin(1.0003 ÷ 1.333) ≈ 48.6°. Steeper than that, total internal reflection." },
+    { q: "A lens focuses at f = 25 cm. Its power in diopters is…",
+      options: ["+0.25 D", "+2.5 D", "+" + fmt(q5, 0) + " D", "+25 D"],
+      answer: 2,
+      why: "P = 1 ÷ f with f in metres: 1 ÷ 0.25 = +4 D. That is a strong reading lens." },
+    { q: "A telescope objective has f = 1000 mm, its eyepiece f = 25 mm. Magnification?",
+      options: ["25×", fmt(q6, 0) + "×", "100×", "1025×"],
+      answer: 1,
+      why: "M = 1000 ÷ 25 = 40×. A shorter eyepiece gives more magnification — and a dimmer, shakier view." },
+    { q: "A 50 mm camera lens is set to f/2. The aperture opening is…",
+      options: ["2 mm wide", "10 mm wide", fmt(q7, 0) + " mm wide", "100 mm wide"],
+      answer: 2,
+      why: "Aperture diameter = focal length ÷ f-number = 50 ÷ 2 = 25 mm. At f/8 it would be only 6.25 mm." },
+    { q: "You hold a magnifying glass (f = 10 cm) 5 cm from small print. The picture is…",
+      options: ["Real, upside down, on a screen behind the lens",
+                "Virtual, upright, " + fmt(q8.m, 0) + "× bigger, on the print's side",
+                "At infinity", "Same size, upside down"],
+      answer: 1,
+      why: "Inside the focal point there is no real picture: 1/picture = 1/10 − 1/5 = −1/10, " +
+        "picture at −10 cm, m = +2. Upright and twice as big — the magnifying glass at work." }
+  ];
+}
+const QUIZ = buildQuiz();
+// CORE-END
+
+/* ================= UI ================= */
+const $ = id => document.getElementById(id);
+const num = id => parseFloat($(id).value);
+function chips(items) {
+  return '<div class="chips">' + items.map(i =>
+    '<span class="chip">' + i + "</span>").join("") + "</div>";
+}
+function stepsHtml(steps) {
+  return '<ol class="steps">' + steps.map(s => "<li>" + s + "</li>").join("") + "</ol>";
+}
+function badInput(el, msg) {
+  el.innerHTML = '<div class="warn">' + msg + "</div>";
+}
+
+/* ---- lens ---- */
+const LENS_PRESETS = [
+  { label: "📷 Camera (far object)", kind: "converging", f: 10, doDist: 100, ho: 40 },
+  { label: "🎞️ Projector", kind: "converging", f: 10, doDist: 15, ho: 2 },
+  { label: "🔍 Magnifying glass", kind: "converging", f: 10, doDist: 5, ho: 1 },
+  { label: "🖨️ Photocopier 100%", kind: "converging", f: 10, doDist: 20, ho: 5 },
+  { label: "🔦 Torch (object at f)", kind: "converging", f: 10, doDist: 10, ho: 1 },
+  { label: "👓 Short-sight glasses", kind: "diverging", f: 25, doDist: 100, ho: 40 }
+];
+function drawLensDiagram(f, doDist, ho, res) {
+  const W = 960, H = 360, cx = 480, axisY = 190;
+  const reach = Math.max(doDist, res.atInfinity ? 0 : Math.abs(res.di), 2.2 * Math.abs(f));
+  const sx = 420 / reach;
+  const objX = cx - doDist * sx;
+  const objH = Math.min(120, Math.max(26, ho * sx * 2));
+  const tipY = axisY - objH;
+  const fAbs = Math.abs(f);
+  let s = "";
+  s += '<line x1="20" y1="' + axisY + '" x2="940" y2="' + axisY +
+       '" stroke="#26355a" stroke-width="1.5" stroke-dasharray="6 5"/>';
+  // focal + 2f marks
+  for (const [mult, lab] of [[1, "F"], [2, "2F"]]) {
+    for (const side of [-1, 1]) {
+      const x = cx + side * mult * fAbs * sx;
+      if (x < 30 || x > 930) continue;
+      s += '<circle cx="' + x + '" cy="' + axisY + '" r="4" fill="#f5b84c"/>' +
+           '<text x="' + x + '" y="' + (axisY + 24) + '" fill="#f5b84c" font-size="15" ' +
+           'text-anchor="middle" font-weight="bold">' + lab + "</text>";
+    }
+  }
+  // rays
+  const ray = (pts, color, dashed) =>
+    '<polyline points="' + pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ") +
+    '" fill="none" stroke="' + color + '" stroke-width="2"' +
+    (dashed ? ' stroke-dasharray="6 5" opacity="0.75"' : "") + "/>";
+  if (!res.atInfinity) {
+    const imgX = cx + res.di * sx;
+    const imgTipY = axisY - res.m * objH;
+    const imgTip = [imgX, imgTipY];
+    // three lens hit points: parallel ray, centre ray, focal ray
+    const hits = [[cx, tipY], [cx, axisY]];
+    if (f > 0 && doDist > f) {
+      // ray through the near focal point meets the lens below the axis
+      // (similar triangles), then leaves parallel to the axis
+      hits.push([cx, axisY + objH * f / (doDist - f)]);
+    } else if (f > 0) {
+      hits.push([cx, axisY + objH * 0.6]);
+    } else {
+      hits.push([cx, axisY - objH * 0.5]);
+    }
+    const colors = ["#5aa9e6", "#4cc38a", "#f27ea9"];
+    hits.forEach((hit, i) => {
+      s += ray([[objX, tipY], hit], colors[i], false);
+      if (res.real) {
+        s += ray([hit, imgTip], colors[i], false);
+      } else {
+        // outgoing ray diverges; dashed extension back to virtual tip
+        const dx = hit[0] - imgTip[0], dy = hit[1] - imgTip[1];
+        const len = Math.hypot(dx, dy) || 1;
+        const end = [hit[0] + dx / len * 300, hit[1] + dy / len * 300];
+        s += ray([hit, end], colors[i], false);
+        s += ray([imgTip, hit], colors[i], true);
+      }
+    });
+    // image arrow
+    s += '<line x1="' + imgX + '" y1="' + axisY + '" x2="' + imgX + '" y2="' + imgTipY +
+         '" stroke="#f5b84c" stroke-width="3.5"/>' +
+         '<circle cx="' + imgX + '" cy="' + imgTipY + '" r="5" fill="#f5b84c"/>' +
+         '<text x="' + imgX + '" y="' + (res.m > 0 ? imgTipY - 12 : imgTipY + 26) +
+         '" fill="#f5b84c" font-size="16" text-anchor="middle" font-weight="bold">picture' +
+         (res.real ? "" : " (virtual)") + "</text>";
+  } else {
+    // parallel beam out
+    for (const hy of [tipY, axisY - objH / 2, axisY]) {
+      s += ray([[objX, tipY], [cx, hy]], "#5aa9e6", false);
+      s += ray([[cx, hy], [930, hy]], "#5aa9e6", false);
+    }
+    s += '<text x="700" y="60" fill="#9db0d0" font-size="16" text-anchor="middle">' +
+         "rays leave parallel → picture at infinity</text>";
+  }
+  // lens shape
+  const lensH = 150;
+  if (f > 0) {
+    s += '<path d="M ' + cx + " " + (axisY - lensH) + " Q " + (cx + 26) + " " + axisY +
+         " " + cx + " " + (axisY + lensH) + " Q " + (cx - 26) + " " + axisY + " " + cx +
+         " " + (axisY - lensH) + '" fill="rgba(90,169,230,.18)" stroke="#5aa9e6" stroke-width="2.5"/>';
+  } else {
+    s += '<path d="M ' + (cx - 16) + " " + (axisY - lensH) + " Q " + (cx + 10) + " " + axisY +
+         " " + (cx - 16) + " " + (axisY + lensH) + " L " + (cx + 16) + " " + (axisY + lensH) +
+         " Q " + (cx - 10) + " " + axisY + " " + (cx + 16) + " " + (axisY - lensH) +
+         ' Z" fill="rgba(177,140,255,.18)" stroke="#b18cff" stroke-width="2.5"/>';
+  }
+  // object arrow
+  s += '<line x1="' + objX + '" y1="' + axisY + '" x2="' + objX + '" y2="' + tipY +
+       '" stroke="#e8eefb" stroke-width="3.5"/>' +
+       '<circle cx="' + objX + '" cy="' + tipY + '" r="5" fill="#e8eefb"/>' +
+       '<text x="' + objX + '" y="' + (tipY - 12) + '" fill="#e8eefb" font-size="16" ' +
+       'text-anchor="middle" font-weight="bold">object</text>';
+  $("lens-svg").innerHTML = s;
+}
+function renderLens() {
+  const kind = $("lens-kind").value;
+  const fAbs = num("lens-f"), doDist = num("lens-do"), ho = num("lens-ho");
+  const el = $("lens-answer");
+  if (!(fAbs > 0) || !(doDist > 0) || !(ho > 0))
+    return badInput(el, "Give positive numbers for focal length, object distance and height.");
+  const f = kind === "diverging" ? -fAbs : fAbs;
+  const res = imageFor(f, doDist, ho);
+  const zone = lensCaseName(f, doDist);
+  drawLensDiagram(f, doDist, ho, res);
+  if (res.atInfinity) {
+    el.innerHTML = '<div class="big">' + zone.name + "</div><p class=\"plain\">" +
+      res.verdict + "</p><p class=\"plain\">" + zone.use + "</p>";
+    return;
+  }
+  el.innerHTML =
+    '<div class="big">Picture at ' + fmt(Math.abs(res.di)) + " cm " +
+      (res.real ? "on the far side of the lens" : "on the same side as the object") +
+      " — " + (res.real ? "real" : "virtual") + ", " +
+      (res.upright ? "upright" : "upside down") + ", " + res.sizeWord +
+      " (" + fmt(Math.abs(res.m)) + "×)</div>" +
+    chips(["<b>f</b> = " + fmt(f) + " cm", "<b>object</b> = " + fmt(doDist) + " cm",
+           "<b>picture</b> = " + fmt(res.di) + " cm", "<b>m</b> = " + fmt(res.m) + "×",
+           "<b>picture height</b> = " + fmt(Math.abs(res.hi)) + " cm"]) +
+    stepsHtml(res.steps) +
+    '<div class="warn good"><b>' + zone.name + ".</b> " + zone.use + "</div>";
+}
+
+/* ---- mirror ---- */
+const MIRROR_PRESETS = [
+  { label: "🪞 Make-up mirror", kind: "concave", f: 20, doDist: 10, ho: 15 },
+  { label: "📡 Satellite dish (far signal)", kind: "concave", f: 50, doDist: 500, ho: 100 },
+  { label: "🚗 Car side mirror", kind: "convex", f: 40, doDist: 500, ho: 150 },
+  { label: "🦷 Dentist mirror", kind: "concave", f: 5, doDist: 3, ho: 1 }
+];
+function renderMirror() {
+  const kind = $("mirror-kind").value;
+  const fAbs = num("mirror-f"), doDist = num("mirror-do"), ho = num("mirror-ho");
+  const el = $("mirror-answer");
+  if (!(fAbs > 0) || !(doDist > 0) || !(ho > 0))
+    return badInput(el, "Give positive numbers for focal length, object distance and height.");
+  const f = kind === "convex" ? -fAbs : fAbs;
+  const res = imageFor(f, doDist, ho);
+  const zone = mirrorCaseName(f, doDist);
+  if (res.atInfinity) {
+    el.innerHTML = '<div class="big">' + zone.name + "</div><p class=\"plain\">" +
+      res.verdict + "</p><p class=\"plain\">" + zone.use + "</p>";
+    return;
+  }
+  el.innerHTML =
+    '<div class="big">Picture ' + fmt(Math.abs(res.di)) + " cm " +
+      (res.real ? "in front of the mirror" : "behind the mirror") + " — " +
+      (res.real ? "real" : "virtual") + ", " + (res.upright ? "upright" : "upside down") +
+      ", " + res.sizeWord + " (" + fmt(Math.abs(res.m)) + "×)</div>" +
+    chips(["<b>f</b> = " + fmt(f) + " cm", "<b>curve radius R = 2f</b> = " + fmt(2 * f) + " cm",
+           "<b>object</b> = " + fmt(doDist) + " cm", "<b>picture</b> = " + fmt(res.di) + " cm",
+           "<b>m</b> = " + fmt(res.m) + "×",
+           "<b>picture height</b> = " + fmt(Math.abs(res.hi)) + " cm"]) +
+    stepsHtml(res.steps) +
+    '<div class="warn good"><b>' + zone.name + ".</b> " + zone.use + "</div>";
+}
+
+/* ---- Snell ---- */
+function renderSnell() {
+  const from = materialByName($("snell-from").value) || MATERIALS[1];
+  const to = materialByName($("snell-to").value) || MATERIALS[3];
+  const angle = num("snell-angle");
+  const el = $("snell-answer");
+  if (!(angle >= 0 && angle <= 90))
+    return badInput(el, "Angle must be between 0° and 90° from the normal (straight-on line).");
+  const res = snell(from.n, angle, to.n);
+  const speedNote = "Light speed: " + fmt(speedInMedium(from.n) / 1e6, 0) +
+    " million m/s in " + from.name.toLowerCase() + ", " +
+    fmt(speedInMedium(to.n) / 1e6, 0) + " million m/s in " + to.name.toLowerCase() + ".";
+  if (res.tir) {
+    el.innerHTML = '<div class="big">The light cannot get out — total internal reflection</div>' +
+      chips(["<b>critical angle</b> = " + fmt(res.criticalDeg, 1) + "°",
+             "<b>your angle</b> = " + fmt(angle, 1) + "°"]) +
+      '<div class="warn">' + res.verdict + "</div><p class=\"plain\">" + speedNote + "</p>";
+    return;
+  }
+  el.innerHTML =
+    '<div class="big">' + from.name + " → " + to.name + ": " + fmt(angle, 1) +
+      "° becomes " + fmt(res.theta2Deg, 1) + "°</div>" +
+    chips(["<b>n₁</b> = " + fmt(from.n, 4), "<b>n₂</b> = " + fmt(to.n, 4),
+           res.criticalDeg ? "<b>critical angle</b> = " + fmt(res.criticalDeg, 1) + "°"
+                           : "<b>no critical angle</b> (going to slower material)"]) +
+    stepsHtml(res.steps) + '<p class="plain">' + speedNote + "</p>";
+}
+function renderMaterials() {
+  let h = "<table><tr><th>Material</th><th class=\"num\">Index n</th>" +
+    "<th class=\"num\">Light speed</th><th class=\"num\">Critical angle to air</th><th>Why it matters</th></tr>";
+  for (const m of MATERIALS) {
+    const crit = criticalAngleDeg(m.n, 1.0003);
+    h += "<tr><td><b>" + m.name + "</b></td><td class=\"num\">" + fmt(m.n, 4) +
+      "</td><td class=\"num\">" + fmt(speedInMedium(m.n) / 1e6, 0) + " Mm/s</td>" +
+      "<td class=\"num\">" + (crit ? fmt(crit, 1) + "°" : "—") + "</td><td>" + m.note + "</td></tr>";
+  }
+  $("materials-table").innerHTML = h + "</table>";
+}
+
+/* ---- power / glasses / lensmaker ---- */
+function renderPower() {
+  const fCm = num("power-f"), add = num("power-add") || 0;
+  const el = $("power-answer");
+  if (!fCm) return badInput(el, "Focal length cannot be zero. Positive = converging, negative = diverging.");
+  const p = powerFromFocalCm(fCm), total = combinePowers(p, add);
+  el.innerHTML =
+    '<div class="big">f = ' + fmt(fCm) + " cm → power " + fmtSigned(p) + " D" +
+      (add ? "; with the second lens: " + fmtSigned(total) + " D (f = " +
+        fmt(focalCmFromPower(total)) + " cm)" : "") + "</div>" +
+    stepsHtml([
+      "P = 1 ÷ f in metres = 1 ÷ " + fmt(fCm / 100) + " = <b>" + fmtSigned(p) + " D</b>",
+      p > 0 ? "Positive power: converging lens (reading glasses, magnifier)."
+            : "Negative power: diverging lens (short-sight glasses).",
+      "Lenses together: powers add. " + fmtSigned(p) + " D + " + fmtSigned(add) +
+        " D = <b>" + fmtSigned(total) + " D</b>."
+    ]);
+}
+function renderPowerFromP() {
+  const p = num("power-p");
+  if (p) $("power-f").value = fmt(focalCmFromPower(p), 4);
+  renderPower();
+}
+function renderEye() {
+  const far = num("eye-far"), near = num("eye-near");
+  const el = $("eye-answer");
+  if (!(far > 0) || !(near > NEAR_POINT_CM))
+    return badInput(el, "Far point must be positive; near point must be more than 25 cm for this example.");
+  const pm = myopiaPower(far), ph = hyperopiaPower(near);
+  el.innerHTML =
+    '<div class="big">Short sight (clear only to ' + fmt(far) + " m): " + fmtSigned(pm) +
+      " D · Long sight (clear only from " + fmt(near, 0) + " cm): " + fmtSigned(ph) + " D</div>" +
+    stepsHtml([
+      "Short sight: the lens must picture far-away things at the far point " + fmt(far) +
+        " m, so f = −" + fmt(far) + " m and P = <b>" + fmtSigned(pm) + " D</b> (diverging).",
+      "Long sight: the lens must picture a book at 25 cm as if it were at " + fmt(near, 0) +
+        " cm: P = 100/25 − 100/" + fmt(near, 0) + " = <b>" + fmtSigned(ph) + " D</b> (converging).",
+      "Schoolbook maths with the lens at the eye. Real prescriptions are measured " +
+        "by an eye test — this is education, not medical advice."
+    ]);
+}
+function renderMaker() {
+  const n = num("maker-n"), r1 = num("maker-r1"), r2 = num("maker-r2");
+  const el = $("maker-answer");
+  if (!(n > 1) || !r1 || !r2)
+    return badInput(el, "Index n must be above 1 and neither radius can be zero (use a huge radius for a flat side).");
+  const res = lensmaker(n, r1, r2);
+  if (res.error) return badInput(el, res.error);
+  el.innerHTML = '<div class="big">This lens: f = ' + fmt(res.fCm) + " cm, power " +
+    fmtSigned(res.power) + " D</div>" + stepsHtml(res.steps) +
+    '<p class="plain">' + (res.power > 0
+      ? "Converging lens. Biconvex (R₁ positive, R₂ negative) is the classic magnifying shape."
+      : "Diverging lens — thinner in the middle, spreads light out.") + "</p>";
+}
+
+/* ---- instruments ---- */
+function renderZoom() {
+  const magF = num("zoom-mag-f"), telObj = num("zoom-tel-obj"), telEye = num("zoom-tel-eye");
+  const micObj = num("zoom-mic-obj"), micEye = num("zoom-mic-eye");
+  const el = $("zoom-answer");
+  if (!(magF > 0) || !(telObj > 0) || !(telEye > 0) || !(micObj > 0) || !(micEye > 0))
+    return badInput(el, "All focal lengths must be positive numbers.");
+  const mag = magnifierM(magF), tel = telescopeM(telObj, telEye);
+  const mic = microscopeM(micObj, micEye);
+  el.innerHTML =
+    '<div class="big">Magnifier ' + fmt(mag.relaxed, 1) + "× · Telescope " + fmt(tel, 0) +
+      "× · Microscope " + fmt(Math.abs(mic.total), 0) + "×</div>" +
+    stepsHtml([
+      "Magnifying glass f = " + fmt(magF) + " cm: relaxed eye 25 ÷ " + fmt(magF) +
+        " = <b>" + fmt(mag.relaxed, 1) + "×</b>; held for maximum, " + fmt(mag.max, 1) + "×.",
+      "Telescope: " + fmt(telObj, 0) + " ÷ " + fmt(telEye, 0) + " = <b>" + fmt(tel, 0) +
+        "×</b> (upside down — astronomers do not mind; the Moon has no up).",
+      "Microscope: objective −160 ÷ " + fmt(micObj) + " = " + fmt(mic.objective, 0) +
+        "×, eyepiece 250 ÷ " + fmt(micEye, 0) + " = " + fmt(mic.eyepiece, 0) +
+        "×, together <b>" + fmt(Math.abs(mic.total), 0) + "×</b>."
+    ]);
+}
+
+/* ---- camera ---- */
+function renderCamera() {
+  const focal = num("cam-focal"), n1 = num("cam-fnum"), n2 = num("cam-fnum2");
+  const el = $("camera-answer");
+  if (!(focal > 0) || !(n1 > 0) || !(n2 > 0))
+    return badInput(el, "Focal length and f-numbers must be positive.");
+  const stops = stopsBetween(n1, n2);
+  el.innerHTML =
+    '<div class="big">' + fmt(focal, 0) + " mm at f/" + fmt(n1, 1) + ": opening " +
+      fmt(apertureMm(focal, n1), 1) + " mm wide</div>" +
+    chips(["<b>f/" + fmt(n1, 1) + "</b> opening " + fmt(apertureMm(focal, n1), 1) + " mm",
+           "<b>f/" + fmt(n2, 1) + "</b> opening " + fmt(apertureMm(focal, n2), 1) + " mm",
+           "<b>light at f/" + fmt(n2, 1) + "</b> = " + fmt(lightRatio(n1, n2), 3) +
+             "× the light at f/" + fmt(n1, 1)]) +
+    stepsHtml([
+      "Opening = focal length ÷ f-number = " + fmt(focal, 0) + " ÷ " + fmt(n1, 1) +
+        " = <b>" + fmt(apertureMm(focal, n1), 1) + " mm</b>.",
+      "f/" + fmt(n1, 1) + " → f/" + fmt(n2, 1) + " is " + fmt(Math.abs(stops), 1) +
+        " stop" + (Math.abs(Math.abs(stops) - 1) < 0.05 ? "" : "s") + " " +
+        (stops > 0 ? "darker" : stops < 0 ? "brighter" : "— the same") +
+        ": light changes by " + fmt(lightRatio(n1, n2), 3) + "× " +
+        "(area ratio, the square of the diameter ratio)."
+    ]);
+  let h = "<table><tr><th>Standard stop</th><th class=\"num\">Opening on a " +
+    fmt(focal, 0) + " mm lens</th><th class=\"num\">Light vs f/1</th></tr>";
+  for (const n of STANDARD_STOPS) {
+    h += "<tr><td><b>f/" + n + "</b></td><td class=\"num\">" +
+      fmt(apertureMm(focal, n), 1) + " mm</td><td class=\"num\">" +
+      fmt(lightRatio(1, n), 4) + "×</td></tr>";
+  }
+  $("stops-table").innerHTML = h + "</table>";
+}
+
+/* ---- learn + quiz ---- */
+function renderLearn() {
+  $("learn-grid").innerHTML = LEARN.map(c =>
+    '<div class="learn-card"><h3>' + c.title + "</h3><p>" + c.body + "</p></div>").join("");
+}
+let quizState = [];
+function renderQuiz() {
+  quizState = QUIZ.map(() => -1);
+  $("quiz-box").innerHTML = QUIZ.map((q, qi) =>
+    '<div class="quiz-q"><p>' + (qi + 1) + ". " + q.q + '</p><div class="quiz-opts">' +
+    q.options.map((o, oi) =>
+      '<button id="q' + qi + "o" + oi + '" onclick="quizPick(' + qi + "," + oi + ')">' +
+      o + "</button>").join("") +
+    '</div><div class="why" id="why' + qi + '"></div></div>').join("");
+  $("quiz-score").textContent = "";
+}
+globalThis.quizPick = function (qi, oi) {
+  if (quizState[qi] >= 0) return;
+  quizState[qi] = oi;
+  const q = QUIZ[qi];
+  q.options.forEach((_, i) => {
+    const b = $("q" + qi + "o" + i);
+    if (i === q.answer) b.className = "right";
+    else if (i === oi) b.className = "wrong";
+  });
+  $("why" + qi).textContent = (oi === q.answer ? "✓ " : "✗ ") + q.why;
+  const done = quizState.filter(v => v >= 0).length;
+  const score = quizState.filter((v, i) => v === QUIZ[i].answer).length;
+  $("quiz-score").textContent = done === QUIZ.length
+    ? "Score: " + score + " / " + QUIZ.length +
+      (score === QUIZ.length ? " — perfect. You can predict a lens now." :
+       " — scroll up and play with the labs, then try again by reloading.")
+    : "Answered " + done + " / " + QUIZ.length + " · correct so far: " + score;
+};
+
+/* ---- presets + wiring ---- */
+function presetButtons(elId, presets, apply) {
+  $(elId).innerHTML = presets.map((p, i) =>
+    '<button onclick="' + apply + "(" + i + ')">' + p.label + "</button>").join("");
+}
+globalThis.lensPreset = function (i) {
+  const p = LENS_PRESETS[i];
+  $("lens-kind").value = p.kind; $("lens-f").value = p.f;
+  $("lens-do").value = p.doDist; $("lens-ho").value = p.ho;
+  renderLens();
+};
+globalThis.mirrorPreset = function (i) {
+  const p = MIRROR_PRESETS[i];
+  $("mirror-kind").value = p.kind; $("mirror-f").value = p.f;
+  $("mirror-do").value = p.doDist; $("mirror-ho").value = p.ho;
+  renderMirror();
+};
+function fillMaterials() {
+  const opts = sel => MATERIALS.map(m =>
+    '<option value="' + m.name + '"' + (m.name === sel ? " selected" : "") + ">" +
+    m.name + " (n = " + fmt(m.n, 4) + ")</option>").join("");
+  $("snell-from").innerHTML = opts("Air");
+  $("snell-to").innerHTML = opts("Water");
+}
+function wire(ids, fn) {
+  ids.forEach(id => { $(id).addEventListener("input", fn); $(id).addEventListener("change", fn); });
+}
+presetButtons("lens-presets", LENS_PRESETS, "lensPreset");
+presetButtons("mirror-presets", MIRROR_PRESETS, "mirrorPreset");
+fillMaterials();
+wire(["lens-kind", "lens-f", "lens-do", "lens-ho"], renderLens);
+wire(["mirror-kind", "mirror-f", "mirror-do", "mirror-ho"], renderMirror);
+wire(["snell-from", "snell-to", "snell-angle"], renderSnell);
+wire(["power-f", "power-add"], renderPower);
+wire(["power-p"], renderPowerFromP);
+wire(["eye-far", "eye-near"], renderEye);
+wire(["maker-n", "maker-r1", "maker-r2"], renderMaker);
+wire(["zoom-mag-f", "zoom-tel-obj", "zoom-tel-eye", "zoom-mic-obj", "zoom-mic-eye"], renderZoom);
+wire(["cam-focal", "cam-fnum", "cam-fnum2"], renderCamera);
+renderLens(); renderMirror(); renderSnell(); renderMaterials();
+renderPower(); renderEye(); renderMaker(); renderZoom(); renderCamera();
+renderLearn(); renderQuiz();
+</script>
+</body>
+</html>
